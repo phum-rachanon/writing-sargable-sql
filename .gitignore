@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Packaged skill builds (attach to GitHub Releases instead)
+*.skill
+*.zip
+
+# OS
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Editors
+.vscode/
+.idea/
