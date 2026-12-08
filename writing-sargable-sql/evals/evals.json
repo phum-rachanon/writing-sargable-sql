@@ -1,0 +1,35 @@
+[
+  {
+    "skills": ["writing-sargable-sql"],
+    "query": "Optimize this query: SELECT OrderId FROM dbo.Orders WHERE YEAR(OrderDate) = 2026 AND MONTH(OrderDate) = 12",
+    "files": [],
+    "expected_behavior": [
+      "Rewrites to OrderDate >= '20261201' AND OrderDate < '20270101'",
+      "Uses a half-open range, not BETWEEN",
+      "Recommends or confirms an index on OrderDate",
+      "Follows the response template: corrected query, what changed, recommended index"
+    ]
+  },
+  {
+    "skills": ["writing-sargable-sql"],
+    "query": "Write a stored procedure that searches Customers by optional @Name (starts with), @City and @CreatedFrom. Name and City are varchar(100).",
+    "files": [],
+    "expected_behavior": [
+      "Does not use 'col = @p OR @p IS NULL' without OPTION (RECOMPILE)",
+      "Uses OPTION (RECOMPILE) or parameterized sp_executesql; never concatenates values",
+      "Declares @Name and @City as varchar(100), not nvarchar",
+      "Uses Name LIKE @Name + '%' with no leading wildcard"
+    ]
+  },
+  {
+    "skills": ["writing-sargable-sql"],
+    "query": "Review this: SELECT * FROM dbo.Accounts a JOIN dbo.Txn t ON t.AccountNo = a.AccountNo WHERE ISNULL(a.Status,'A') = 'A' AND t.Amount * 1.07 > 1000 AND a.Email LIKE '%@gmail.com'",
+    "files": [],
+    "expected_behavior": [
+      "Rewrites ISNULL to (Status = 'A' OR Status IS NULL)",
+      "Moves the arithmetic: t.Amount > 1000 / 1.07",
+      "Flags the leading wildcard and proposes a reversed computed column or full-text search",
+      "Mentions checking that both AccountNo columns have the same data type"
+    ]
+  }
+]
