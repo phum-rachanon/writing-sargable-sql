@@ -58,13 +58,13 @@ Claude โหลดไฟล์แบบ progressive disclosure: อ่าน `S
 ### Claude Code
 
 ```bash
-git clone https://github.com/<your-username>/sargable-sql-skill.git
+git clone https://github.com/phum-rachanon/writing-sargable-sql.git
 
 # ใช้กับทุกโปรเจกต์
-cp -r sargable-sql-skill/writing-sargable-sql ~/.claude/skills/
+cp -r writing-sargable-sql/writing-sargable-sql ~/.claude/skills/
 
 # หรือใช้เฉพาะโปรเจกต์เดียว (commit เข้า repo เพื่อแชร์ให้ทีม)
-cp -r sargable-sql-skill/writing-sargable-sql .claude/skills/
+cp -r writing-sargable-sql/writing-sargable-sql .claude/skills/
 ```
 
 ### Claude app (claude.ai / desktop)
