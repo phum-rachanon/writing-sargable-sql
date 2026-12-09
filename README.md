@@ -61,11 +61,23 @@ Claude โหลดไฟล์แบบ progressive disclosure: อ่าน `S
 git clone https://github.com/phum-rachanon/writing-sargable-sql.git
 
 # ใช้กับทุกโปรเจกต์
+mkdir -p ~/.claude/skills
 cp -r writing-sargable-sql/writing-sargable-sql ~/.claude/skills/
 
-# หรือใช้เฉพาะโปรเจกต์เดียว (commit เข้า repo เพื่อแชร์ให้ทีม)
+# หรือใช้เฉพาะโปรเจกต์เดียว (รันที่ root ของโปรเจกต์ แล้ว commit เข้า repo เพื่อแชร์ให้ทีม)
+mkdir -p .claude/skills
 cp -r writing-sargable-sql/writing-sargable-sql .claude/skills/
 ```
+
+ต้องได้โครงสร้างแบบนี้ (`SKILL.md` อยู่ในโฟลเดอร์ชื่อ skill หนึ่งชั้น):
+
+```
+.claude/skills/
+└── writing-sargable-sql/
+    └── SKILL.md
+```
+
+ติดตั้งแล้วให้เปิด Claude Code ใหม่ (skill ระดับโปรเจกต์ต้องเปิดจาก root ของโปรเจกต์)
 
 ### Claude app (claude.ai / desktop)
 
